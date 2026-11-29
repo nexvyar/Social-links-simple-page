@@ -1,0 +1,126 @@
+:root{
+    --Green: hsl(75, 94%, 57%);
+    --White: hsl(0, 0%, 100%);
+    --Grey700: hsl(0, 0%, 20%);
+    --Grey800: hsl(0, 0%, 12%);
+    --Grey900: hsl(0, 0%, 8%);
+}
+
+@font-face {
+    font-family: "Inter";
+    src: url(assets/fonts/Inter-VariableFont_slnt,wght.ttf);
+}
+
+*{
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: "Inter";
+}
+
+body{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--Grey900);
+    min-height: 100vh;
+}
+
+.social-container{
+    width: 320px;
+    height: auto;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center ;
+    justify-content: center;
+    background-color: var(--Grey800);
+    padding: 20px;
+}
+
+.profile{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.profile img{
+    border-radius: 50%;
+    overflow: hidden;
+    object-fit: cover;
+    width: 100px;
+    height: auto;
+    margin-bottom: 20px;
+    animation : imgentry 5s 2s alternate infinite;
+}
+
+@keyframes imgentry{
+    from{
+        transform: rotate(0deg) translateY(-10px);
+        filter: blur(10px);
+    }
+    to{
+        transform: rotate(360deg) translateY(0px);
+        filter: blur(0);
+    }
+}
+
+.name{
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--White);
+    margin-bottom: 10px;
+}
+
+.location{
+    font-size: 0.7rem;
+    color: var(--Green);
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.phrase{
+    font-size: 0.73rem;
+    color: var(--Grey700);
+    margin-bottom: 18px;
+}
+
+.social-links{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.link {
+    display: block;
+    border-radius: 10px;
+    text-align: center;
+    color: white;
+    text-decoration: none;
+    background: var(--Grey700);
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 1rem;
+    transition: 300ms ease;
+}
+
+.link:hover{
+    background: var(--Green);
+    color : var(--Grey900);
+    cursor: pointer;
+} 
+
+.link:focus-visible{
+    outline: 2px solid var(--Green);
+    outline-offset: 4px;
+    background: hsl(75, 80%, 57%);
+    color: var(--Grey900);
+}
+
+.link:active{
+    transform: scale(0.9);
+}
